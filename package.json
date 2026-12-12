@@ -1,0 +1,73 @@
+{
+  "name": "dsh-vibe-knowledge",
+  "version": "0.3.0",
+  "description": "Vibe知识大赏：一个知识点 → 一条有旁白、每句有出处的精品知识短片。DSH 插件，注册 vibe-knowledge 技能与 vibe_film 流水线工具（44 套风格 · 代码逐帧成片）。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "assets",
+    "examples",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "NOTICE.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node scripts/check.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aiLinMc/dsh-vibe-knowledge.git"
+  },
+  "homepage": "https://github.com/aiLinMc/dsh-vibe-knowledge#readme",
+  "bugs": {
+    "url": "https://github.com/aiLinMc/dsh-vibe-knowledge/issues"
+  },
+  "author": "aiLinMc",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.4",
+    "@deepseek-ai/dsh-skill": "^0.2.0-rc.2",
+    "@deepseek-ai/dsh-tools": "^0.2.0-rc.2",
+    "@deepseek-ai/schemastery": "^3.18.2"
+  },
+  "dependencies": {
+    "@andresaya/edge-tts": "1.9.1",
+    "playwright-core": "^1.55.0",
+    "yaml": "^2.4.2"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.0.4",
+    "@deepseek-ai/dsh-skill": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-tools": "0.2.0-rc.2",
+    "@deepseek-ai/schemastery": "3.18.4"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "cordis",
+    "plugin",
+    "skill",
+    "knowledge-video",
+    "vibe-knowledge",
+    "explainer-video",
+    "edge-tts",
+    "playwright"
+  ],
+  "license": "MIT"
+}

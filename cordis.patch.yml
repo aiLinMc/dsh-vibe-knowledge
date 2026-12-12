@@ -1,0 +1,14 @@
+# dsh-vibe-knowledge — bundle patch layer
+#
+# One loader row: this package's host half (lib/index.js) registers
+#   1. the `vibe-knowledge` skill (model- and user-invocable, `/vibe-knowledge`), and
+#   2. the `vibe_film` tool that drives the film pipeline.
+#
+# Everything the skill needs (SKILL.md, references/, styles/, templates/,
+# engine/, assets/) ships inside this package and is exposed as the skill's
+# resource base, so no external checkout or Python install is required.
+#
+# Config is optional; the defaults below are documented in README.md.
+- insert:
+    - id: vibe-knowledge
+      name: dsh-vibe-knowledge
