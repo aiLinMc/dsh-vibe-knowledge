@@ -147,7 +147,7 @@ Model: vibe_film { action:"styles", query:"地铁图为什么不按真实距离�
        vibe_film { action:"publish", lesson:"01", at:"B02" }
 ```
 
-The workspace defaults to `~/vibe-knowledge`; override it with the `workdir` argument.
+Project files default to `<workspace>/vibe-knowledge/project/<project>/`; the final film and publish pack go to `<workspace>/vibe-knowledge/output/<project>/`. Override the parent with `workdir`.
 
 ### Actions
 
@@ -159,9 +159,9 @@ The workspace defaults to `~/vibe-knowledge`; override it with the `workdir` arg
 | `lint` | Static check of `T("…")` / cues / hits / keyword length before rendering | `lesson` |
 | `render` | Frame-by-frame render → `build/picture.mp4`; fails and deletes the file on page errors | `lesson`, `fps`, `from`, `to`, `crf` |
 | `stills` | Contact sheet; accepts numbers / `1:23` / `END-1` / narration beats | `lesson`, `times`, `no_sub`, `cols`, `scale` |
-| `mix` | Forces the default BGM under the voice → `build/lesson<id>.mp4` | `lesson` |
+| `mix` | Forces the default BGM under the voice → `output/<project>/<project>.mp4` | `lesson` |
 | `qa` | Loudness / true peak / frozen frames / 12-frame contact sheet | `lesson`, `video` |
-| `publish` | 16:9 + 3:4 covers + `post.txt` | `lesson`, `at`, `title`, `series`, `topics` |
+| `publish` | 16:9 + 3:4 covers + `post.txt` → `output/<project>/publish/` | `lesson`, `at`, `title`, `series`, `topics` |
 | `status` | Progress, artifacts, `stale` warnings (script not re-voiced / film not re-rendered) | `lesson` |
 
 ## The four voices
@@ -181,22 +181,23 @@ The workspace defaults to `~/vibe-knowledge`; override it with the `workdir` arg
 ## Workspace and outputs
 
 ```text
-~/vibe-knowledge/examples/vk/
-├─ cine/                     engine copy (versioned; refreshed on plugin upgrade)
-└─ lessons/01/
-   ├─ narration.json         script ([[cue]] marks picture cues)
-   ├─ film.js                storyboard: shot array, render(t) is pure
-   ├─ facts.md               fact ledger (every number/quote has a source)
-   ├─ storyboard.md          shot table
-   ├─ assets/img|audio       images / narration / BGM
-   ├─ build/
-   │  ├─ timings.json        per-character timeline (engine's only time source)
-   │  ├─ voice.wav           full narration track
-   │  ├─ picture.mp4         picture without audio
-   │  └─ lesson01.mp4        final film
-   ├─ stills/                contact sheets
-   ├─ qa/                    loudness / frozen frames / 12-frame sheet
-   └─ publish/               covers + post.txt
+<workspace>/vibe-knowledge/
+├─ project/<project>/         working files
+│  ├─ cine/                    engine copy (versioned; refreshed on upgrade)
+│  ├─ narration.json           script ([[cue]] marks picture cues)
+│  ├─ film.js                  storyboard: shot array, render(t) is pure
+│  ├─ facts.md                 fact ledger (every number/quote has a source)
+│  ├─ storyboard.md            shot table
+│  ├─ assets/img|audio         images / narration / BGM
+│  ├─ build/
+│  │  ├─ timings.json          per-character timeline (engine's only time source)
+│  │  ├─ voice.wav             full narration track
+│  │  └─ picture.mp4           picture without audio
+│  ├─ stills/                  contact sheets
+│  └─ qa/                      loudness / frozen frames / 12-frame sheet
+└─ output/<project>/           deliverables
+   ├─ <project>.mp4            final film
+   └─ publish/                 16:9 / 3:4 covers + post.txt
 ```
 
 ## Configuration
@@ -205,7 +206,7 @@ Override in the profile's `cordis.patch.yml` or on the plugin page:
 
 | Field | Default | Notes |
 |---|---|---|
-| `workdir` | `~/vibe-knowledge` | Workspace root |
+| `workdir` | `<workspace>/vibe-knowledge/project` | Project parent; `output` is its sibling |
 | `ffmpeg` | auto-detect | Absolute ffmpeg path |
 | `browser` | auto-detect | Absolute Edge/Chrome path |
 | `edgeVoice` | `auto` | `auto` or one of the four voices |

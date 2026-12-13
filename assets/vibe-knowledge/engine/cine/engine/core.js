@@ -1,4 +1,4 @@
-// 讲解课引擎：一节课 = 一个 seek(t)。旁白时间轴来自 lessons/<id>/build/timings.json，镜头表来自 lessons/<id>/film.js。
+// 讲解课引擎：一个项目 = 一个 seek(t)。旁白时间轴来自项目根目录 build/timings.json，镜头表来自项目根目录 film.js。
 // 片头冷开场直接用样片片段（成片时拼接），这里从 film.COLD 秒开始渲染。
 import * as THREE from "three";
 import { Post } from "./post.js";
@@ -8,7 +8,6 @@ import { Narr } from "./narr.js";
 const W = 1920, H = 1080;
 const $ = (id) => document.getElementById(id);
 const q = new URLSearchParams(location.search);
-const LESSON = q.get("lesson") || "01";
 
 const ctx = { W, H, THREE };
 let film, shots = [], subNode, subWrap;
@@ -50,8 +49,8 @@ function seek(t) {
 }
 
 async function boot() {
-  const timings = await (await fetch(`../lessons/${LESSON}/build/timings.json`)).json();
-  film = await import(`../../lessons/${LESSON}/film.js`);
+  const timings = await (await fetch(`../build/timings.json`)).json();
+  film = await import(`../../film.js`);
   ctx.narr = new Narr(timings, film.COLD);
   await Promise.all([
     document.fonts.load("900 100px NotoSC", "视频帧函数时间"), document.fonts.load("500 40px NotoSC", "字幕"), document.fonts.load("700 40px NotoSC", "字幕"),
@@ -91,7 +90,7 @@ function fit() {
 addEventListener("resize", fit);
 
 function play(from) {
-  const a = new Audio(`../lessons/${LESSON}/build/final_mix.wav`);
+  const a = new Audio(`../build/final_mix.wav`);
   a.currentTime = from;
   a.play().catch(() => {});
   const t0 = performance.now() - from * 1000;

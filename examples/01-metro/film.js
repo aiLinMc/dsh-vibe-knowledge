@@ -1,7 +1,7 @@
-// 第 01 期 · 地铁图为什么不按真实距离画（母版 A · 地铁线路图）
+﻿// 第 01 期 · 地铁图为什么不按真实距离画（母版 A · 地铁线路图）
 // 演示片：纸底、0/45/90 度线路、站点按旁白依次亮起，列车沿线行驶。
-import { el, css, clamp } from "../../cine/engine/util.js";
-import { TH, bg, keyword, chapter, foot, foots } from "../../cine/engine/know.js";
+import { el, css, clamp } from "./cine/engine/util.js";
+import { TH, bg, keyword, chapter, foot, foots } from "./cine/engine/know.js";
 
 export const COLD = 0;
 export const TAIL = 2.2;

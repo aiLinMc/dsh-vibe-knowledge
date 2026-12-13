@@ -1,4 +1,4 @@
-# 07 · 组件库 know.js（装在 <系列>/cine/engine/know.js）
+# 07 · 组件库 know.js（装在 <项目>/cine/engine/know.js）
 
 全部组件：build 时建 DOM，render 里按绝对时间 t 调 `update`；不依赖上一帧。时间用旁白位置写：`T("B05")`、`T("B05.count")`、`T("B05@三百九十")`、`T("B05.end")`。
 

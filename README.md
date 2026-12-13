@@ -146,7 +146,7 @@ pnpm install
       vibe_film { action:"publish", lesson:"01", at:"B02" }
 ```
 
-工作区默认 `~/vibe-knowledge`，可用 `workdir` 参数改。
+项目文件默认在 `<当前工作区>/vibe-knowledge/project/<项目名>/`，成片与发布信息在 `<当前工作区>/vibe-knowledge/output/<项目名>/`；`workdir` 可改项目父目录。
 
 ### 动作一览
 
@@ -158,9 +158,9 @@ pnpm install
 | `lint` | 渲染前静态检查 `T("…")` / cue / hits / keyword 字数 | `lesson` |
 | `render` | 逐帧渲染 → `build/picture.mp4`；页面报错即失败并删片 | `lesson`、`fps`、`from`、`to`、`crf` |
 | `stills` | 接触表；支持数字 / `1:23` / `END-1` / 旁白名 | `lesson`、`times`、`no_sub`、`cols`、`scale` |
-| `mix` | 强制混入默认 BGM、人声压低 → `build/lesson<期号>.mp4` | `lesson` |
+| `mix` | 强制混入默认 BGM、人声压低 → `output/<项目名>/<项目名>.mp4` | `lesson` |
 | `qa` | 响度 / 真峰值 / 冻结帧 / 12 帧接触表 | `lesson`、`video` |
-| `publish` | 16:9 + 3:4 封面 + `post.txt` | `lesson`、`at`、`title`、`series`、`topics` |
+| `publish` | 16:9 + 3:4 封面 + `post.txt` → `output/<项目名>/publish/` | `lesson`、`at`、`title`、`series`、`topics` |
 | `status` | 进度、产物、`stale` 提醒（改稿未重配 / 改片未重渲） | `lesson` |
 
 ## 四种音色
@@ -180,22 +180,23 @@ pnpm install
 ## 工作区与产物
 
 ```text
-~/vibe-knowledge/examples/vk/
-├─ cine/                     引擎副本（含 VERSION，随插件自动升级）
-└─ lessons/01/
-   ├─ narration.json         旁白稿（[[cue]] 标画面切换点）
-   ├─ film.js                分镜：镜头数组，render(t) 是纯函数
-   ├─ facts.md               事实清单（每个数字/引文有出处）
-   ├─ storyboard.md          分镜表
-   ├─ assets/img|audio       配图 / 配音 / BGM
-   ├─ build/
-   │  ├─ timings.json        逐字时间轴（引擎唯一时间源）
-   │  ├─ voice.wav           整条人声
-   │  ├─ picture.mp4         无音轨画面
-   │  └─ lesson01.mp4        成片
-   ├─ stills/                接触表
-   ├─ qa/                    响度/冻结帧/12 帧接触表
-   └─ publish/               封面 + post.txt
+<当前工作区>/vibe-knowledge/
+├─ project/<项目名>/          工作文件
+│  ├─ cine/                   引擎副本（含 VERSION，随插件自动升级）
+│  ├─ narration.json          旁白稿（[[cue]] 标画面切换点）
+│  ├─ film.js                 分镜：镜头数组，render(t) 是纯函数
+│  ├─ facts.md                事实清单（每个数字/引文有出处）
+│  ├─ storyboard.md           分镜表
+│  ├─ assets/img|audio        配图 / 配音 / BGM
+│  ├─ build/
+│  │  ├─ timings.json         逐字时间轴（引擎唯一时间源）
+│  │  ├─ voice.wav            整条人声
+│  │  └─ picture.mp4          无音轨画面
+│  ├─ stills/                 接触表
+│  └─ qa/                     响度/冻结帧/12 帧接触表
+└─ output/<项目名>/           交付物
+   ├─ <项目名>.mp4            成片
+   └─ publish/                16:9 / 3:4 封面 + post.txt
 ```
 
 ## 配置
@@ -204,7 +205,7 @@ pnpm install
 
 | 字段 | 默认 | 说明 |
 |---|---|---|
-| `workdir` | `~/vibe-knowledge` | 工作区根目录 |
+| `workdir` | `<当前工作区>/vibe-knowledge/project` | 项目父目录；output 取同级 `output` |
 | `ffmpeg` | 自动探测 | ffmpeg 绝对路径 |
 | `browser` | 自动探测 | Edge/Chrome 绝对路径 |
 | `edgeVoice` | `auto` | `auto` 或四种之一 |

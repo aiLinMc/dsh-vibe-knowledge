@@ -21,7 +21,7 @@ description: 「Vibe知识大赏」精品知识短片工作室：把一个知识
 | `lint` | 静态检查 `T("…")`、cue、hits、keyword 字数，渲染前先跑 | `lesson` |
 | `render` | 逐帧渲染画面 → `build/picture.mp4`；页面报错会失败并删片 | `lesson`、`fps`（默认 30）、`from`、`to`、`crf` |
 | `stills` | 按时间点出接触表（数字 / `1:23` / `END-1` / `B05.count` 都行） | `lesson`、`times`、`no_sub`、`cols`、`scale` |
-| `mix` | 强制混入默认 BGM、人声压低 → `build/lesson<期号>.mp4` | `lesson` |
+| `mix` | 强制混入默认 BGM、人声压低 → `output/<项目名>/<项目名>.mp4` | `lesson` |
 | `qa` | 响度 / 真峰值 / 冻结帧 / 12 帧接触表 | `lesson`、`video`（可传期号目录内的相对路径） |
 | `publish` | 16:9 + 3:4 封面、`post.txt` 发布文案 | `lesson`、`at`、`title`、`series`、`topics` |
 | `status` | 看进度、产物和「改稿后没重配/重渲」提醒 | `lesson` |
@@ -39,7 +39,7 @@ vibe_film { action: "qa", lesson: "01" }
 vibe_film { action: "publish", lesson: "01", at: "B02" }
 ```
 
-工作区默认 `~/vibe-knowledge/examples/vk/`，一期就是 `lessons/<期号>/`；`workdir` 参数可改工作区。
+项目文件默认落在「当前工作区/vibe-knowledge/project/<项目名>/」；成片与发布信息（封面、post.txt）落在「当前工作区/vibe-knowledge/output/<项目名>/」。`workdir` 参数可改项目父目录，output 固定为它的同级目录。
 
 **配音（只用四种音色）**：`xiaoxiao` 晓晓 · 温暖女声（生活、情感、故事、治愈）、`yunjian` 云健 · 浑厚男声（历史、纪录片、宏大叙事、两难）、`yunxi` 云希 · 年轻男声（科技、数学、科普、游戏、脑洞，默认）、`yunyang` 云扬 · 新闻男声（新闻、财经、调查、制度、权威）。`engine:"auto"` 用 Edge（免 key，逐词时间），**不填 `voice` 时按风格 + 母版 + 题材自动选**，并把选择结果和理由写进 `lesson.json` / `voice_reason`；也可以手动指定四种之一（`voice: "yunjian"`），其它音色会直接报错。`scaffold` 时把用户选定的风格 key 传给 `style`（如 `gufeng`），自动选音色会更准；临时换风格可用 `voice` 的 `style` 参数覆盖。`narration.json` 的 `voice` 块同样生效：`{ "engine": "auto", "voice": "yunxi", "rate": "+8%" }`（`voice` 留空即自动）。给 `target_seconds` 时工具会迭代语速逼近目标，并回报 `actual_seconds` 与 `deviation_percent`（默认容差 4%）。`lexicon` 把写法映射成读音（字幕保留原文），例如 `{"栎阳": "月阳"}`。Edge 不可用时不会静默换音色：会报错；离线只能显式 `engine:"sapi"`（SAPI 音色不受四种限制，并在结果里写明）。
 
@@ -55,12 +55,12 @@ vibe_film { action: "publish", lesson: "01", at: "B02" }
 | ④ 分镜 | 每拍画面分镜：标出用哪些组件（`plate` / `counter` / `bars` / `trail` / `vquote`…），增强档另写资产单 | 分镜 |
 | **确认 2** | 用 `ask_user_question` 给用户看旁白稿 + 分镜，同意后才继续 | |
 | ⑤ 配音 | `vibe_film action=voice`（可给 `target_seconds`）；回读检查读音、专名、数字 | `build/timings.json` |
-| ⑥ 编 | 改 `lessons/<期号>/film.js`（契约见 `references/cine.md`，组件见 `references/07-kit.md`） | `film.js` |
+| ⑥ 编 | 改 `<项目名>/film.js`（契约见 `references/cine.md`，组件见 `references/07-kit.md`） | `film.js` |
 | ⑦ 查 | `lint`：`T("…")`、cue、hits、keyword 字数；有 error 先改，不要硬渲 | |
 | ⑧ 渲 | `render` 出 `picture.mp4`（页面报错会失败并删片）；`stills` 出接触表逐张看（含动画中途帧） | |
 | ⑨ 混 | `mix` 混入强制默认 BGM（人声期间比人声低约 10 dB），并校验人声时长与 BGM 相关性 | 成片 |
 | ⑩ 质检 | `qa`：响度、真峰值、冻结帧、12 帧接触表；整段画面不变 = 录制出事，重渲 | `qa/` |
-| **确认 3** | 用户看成片；通过后 `publish` 出 16:9 / 3:4 封面和 `post.txt`，再补标题、话题、简介 | `publish/` |
+| **确认 3** | 用户看成片；通过后 `publish` 出 16:9 / 3:4 封面和 `post.txt`，再补标题、话题、简介 | `output/<项目名>/publish/` |
 
 **确认 1 和确认 2 不能跳**：没经用户点头不写整稿、不长时间渲染。
 
@@ -71,7 +71,7 @@ vibe_film { action: "publish", lesson: "01", at: "B02" }
 3. **旁白讲故事，画面给关键词**：画面字 ≤8 字一组、同屏最多两组；整句交给旁白和自动字幕。
 4. **先猜后讲、标题延后、一个主道具贯穿、结尾回问**（母版共用规则，`references/01-templates.md`）。
 5. **旁白对位硬规则**：没念到不露面、计数在念到时落定、强调有预算、最长静止 ≤3 秒（`references/11-absorbed.md` 第一节）。
-6. **能代码就代码**：默认基础档 0 成本。只有代码做不好的 1–3 个镜头才考虑外部生图/生视频，且必须先报价、用户明确同意。本插件不内置生图平台；用户已有生图 MCP 时按 `references/04-renoise.md` 的提示词与流程走，产出的图放 `lessons/<期号>/assets/img/`，在 `film.js` 里用 `plate()` 接。
+6. **能代码就代码**：默认基础档 0 成本。只有代码做不好的 1–3 个镜头才考虑外部生图/生视频，且必须先报价、用户明确同意。本插件不内置生图平台；用户已有生图 MCP 时按 `references/04-renoise.md` 的提示词与流程走，产出的图放 `<项目名>/assets/img/`，在 `film.js` 里用 `plate()` 接。
 
 ## BGM（强制）
 
@@ -104,7 +104,7 @@ vibe_film { action: "publish", lesson: "01", at: "B02" }
 
 ## 交付
 
-成片在 `lessons/<期号>/build/lesson<期号>.mp4`。交付前逐条过 `references/02-premium.md`，然后跑 `vibe_film action=publish`：它会取一帧干净画面（字幕/脚注/角标自动隐藏），出 16:9 与 3:4 封面，并写 `post.txt` 骨架（标题、话题、简介、置顶评论）。用 `present` 把成片、封面和文案交给用户。
+成片在 `output/<项目名>/<项目名>.mp4`。交付前逐条过 `references/02-premium.md`，然后跑 `vibe_film action=publish`：它会取一帧干净画面（字幕/脚注/角标自动隐藏），出 16:9 与 3:4 封面，并写 `post.txt` 骨架（标题、话题、简介、置顶评论）。用 `present` 把成片、封面和文案交给用户。
 
 质检不通过（响度超出 −16±1 LUFS、真峰值 > −0.5 dBFS、静止 > 3 秒）先修再交付，不要带着 warning 交片。
 

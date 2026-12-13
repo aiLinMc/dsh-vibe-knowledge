@@ -1,6 +1,6 @@
 {
   "name": "dsh-vibe-knowledge",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Vibe知识大赏：一个知识点 → 一条有旁白、每句有出处的精品知识短片。DSH 插件，注册 vibe-knowledge 技能与 vibe_film 流水线工具（44 套风格 · 代码逐帧成片）。",
   "type": "module",
   "main": "lib/index.js",

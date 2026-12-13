@@ -1,4 +1,4 @@
-# 示例：第 01 期《地铁图为什么不按真实距离画》
+﻿# 示例：第 01 期《地铁图为什么不按真实距离画》
 
 这一期是用本插件完整跑出来的演示片。这里保留可复现的源文件：
 
@@ -12,7 +12,7 @@
 
 ```text
 vibe_film { action: "scaffold", lesson: "01", title: "地铁图为什么不按真实距离画", template: "A", style: "metro" }
-# 把本目录的 narration.json / film.js / facts.md 覆盖到 <workdir>/examples/vk/lessons/01/
+# 把本目录的 narration.json / film.js / facts.md 覆盖到 <当前工作区>/vibe-knowledge/project/01/
 vibe_film { action: "voice", lesson: "01", target_seconds: 36 }
 vibe_film { action: "lint", lesson: "01" }
 vibe_film { action: "render", lesson: "01", fps: 30 }
@@ -22,7 +22,7 @@ vibe_film { action: "qa", lesson: "01" }
 vibe_film { action: "publish", lesson: "01", at: "B02+1" }
 ```
 
-默认工作区 `~/vibe-knowledge`。`voice` 不填时按风格自动选：`metro` → `yunyang`（云扬 · 新闻男声）。离线可显式 `engine:"sapi"`（SAPI 兜底，不受四种限制）。多音字写进 `lexicon`。
+项目文件默认在 `<当前工作区>/vibe-knowledge/project/01/`，成片与发布信息在 `<当前工作区>/vibe-knowledge/output/01/`。`voice` 不填时按风格自动选：`metro` → `yunyang`（云扬 · 新闻男声）。离线可显式 `engine:"sapi"`（SAPI 兜底，不受四种限制）。多音字写进 `lexicon`。
 
 成片规格（本机实测）：1920×1080 / 30fps / 38.3 秒 / 3.0 MB / −16.2 LUFS / 真峰值 −1.4 dBFS / 无冻结帧。
 

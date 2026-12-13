@@ -5,27 +5,38 @@
 ## 目录
 
 ```
-<workdir>/examples/vk/
+<当前工作区>/vibe-knowledge/project/<项目名>/
   cine/
-    index.html          ?lesson=<期号> 打开；&capture 是录制模式
+    index.html          ?lesson=<项目名> 打开；&capture 是录制模式
     engine/             core.js narr.js util.js ui.js post.js glsl.js know.js
     engine/scenes/      particles clock bars showroom liquid tunnel
     vendor/             three.module.min.js
-  lessons/<期号>/
-    narration.json      旁白稿（母版骨架复制来的）
-    film.js             本期分镜
-    assets/img|audio    配图、配音、BGM
-    build/              timings.json、audio/*.wav、voice.wav、picture.mp4、成片
-    stills/             接触表
+  narration.json      旁白稿（母版骨架复制来的）
+  film.js             本期分镜
+  facts.md            事实清单
+  storyboard.md       分镜
+  lesson.json         项目元数据
+  assets/img|audio    配图、配音、BGM
+  build/              timings.json、audio/*.wav、voice.wav、picture.mp4、premix.wav
+  stills/             接触表
+  qa/                 响度与冻结帧报告
 ```
 
-`scaffold` 会把 `cine/` 整包拷到工作区，所以 `film.js` 里的相对路径固定为 `../../cine/engine/...`。
+交付物单独放同级目录，不混进项目：
+
+```
+<当前工作区>/vibe-knowledge/output/<项目名>/
+  <项目名>.mp4        成片
+  publish/            16:9 / 3:4 封面 + post.txt
+```
+
+`scaffold` 会把 `cine/` 整包拷到项目目录，所以 `film.js` 里的相对路径固定为 `./cine/engine/...`。
 
 ## film.js 骨架
 
 ```js
-import { clamp, lerp, eOutCubic, el, css } from "../../cine/engine/util.js";
-import { TH, bg, plate, keyword, counter, foot, foots, chapter } from "../../cine/engine/know.js";
+import { clamp, lerp, eOutCubic, el, css } from "./cine/engine/util.js";
+import { TH, bg, plate, keyword, counter, foot, foots, chapter } from "./cine/engine/know.js";
 
 const A = (f) => new URL(`./assets/${f}`, import.meta.url).href;
 
@@ -97,7 +108,7 @@ vibe_film { action: "publish", lesson: "01", at: "B02" }
 - `stills` 的 `times` 支持数字、秒数字符串、`1:23`、`END-1`、旁白名；`no_sub: true` 隐藏字幕/脚注/`.vk-chrome` 角标，用来出封面。
 - 接触表单格默认 960px；`qa` 抽 12 帧（4×3）并做响度、真峰值、冻结帧检测。
 - `qa` 的冻结阈值是 `n=0.002:d=3`；2.5–3 秒的区间会标「临界」，>3 秒才报错。
-- 引擎带 `VERSION`；`scaffold` / `render` / `stills` / `publish` 发现版本变化会自动刷新工作区里的 `cine/`。
+- 引擎带 `VERSION`；`scaffold` / `render` / `stills` / `publish` 发现版本变化会自动刷新项目里的 `cine/`。
 
 ## 坑
 

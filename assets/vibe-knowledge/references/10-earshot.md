@@ -18,14 +18,14 @@ PYTHONPATH= .venv/bin/python -m earshot sfx list          # 252 sounds in the ba
 1. `new_film.py` 建系列时会给 finish.py 打 `patch_earshot.py` 补丁（已有系列：`python3 tools/patch_earshot.py <系列目录>`）。
 2. film.js：
 ```js
-import { earshot, earshotRun } from "../../cine/engine/know.js";
+import { earshot, earshotRun } from "./cine/engine/know.js";
 const ES = earshot(music);
 ES("cut_hit/punch", T("B06.nolie"));                          // 起音落在 at
 ES("whoosh_fast/tight", T("B06.one"), { align: "peak" });      // 最响点落在 at
 ES("pro_sub_drop/low", T("B10.die"), { gain: -6, pitch: "G1" });
 earshotRun(ES, "pro_typing_key/soft", t0, t1, 90);            // 逐字古文的打字声
 ```
-3. 渲染时 finish.py 自动调用 earshot 环境渲染，缓存在 `lessons/<课>/build/esfx/`，日志里每条打印「对齐到第几秒、提前了多少毫秒」。
+3. 渲染时 finish.py 自动调用 earshot 环境渲染，缓存在 `build/esfx/`，日志里每条打印「对齐到第几秒、提前了多少毫秒」。
 4. **不要同时再写 cine 内置的 sfx（slam / impact / chime 那套合成音）**，会叠成两层；earshot 已覆盖这些角色。
 
 ## 知识片角色 → 推荐音效

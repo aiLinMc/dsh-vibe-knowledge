@@ -1,4 +1,17 @@
-# Changelog
+﻿# Changelog
+
+## 0.4.0 — 2026-12-13
+
+目录结构升级：项目文件与交付物分开，避免做视频时到处建文件夹。
+
+- **项目文件固定**到 `<当前工作区>/vibe-knowledge/project/<项目名>/`；不再使用 `~/vibe-knowledge/examples/vk/lessons/<期号>/`。
+- **成片与发布信息固定**到 `<当前工作区>/vibe-knowledge/output/<项目名>/`：`<项目名>.mp4` 和 `publish/`（双封面 + `post.txt`）。
+- **项目名支持中文/空格**（字母、数字、空格、`_`、`-`、`.`），`workdir` 改为项目父目录；未传时从 `exec.agent.session.header.cwd` 读取当前工作区。
+- **`film.js` 导入改为 `./cine/engine/...`**；引擎 `VERSION` 3 → 4，旧项目下次运行会自动刷新 `cine/`。
+- `scaffold` 不再在项目里建 `publish/`；`status` 新增 `outputDir`、`final`、`publish` 状态。
+- 文档同步：`SKILL.md`、`references/cine.md`、`references/07-kit.md`、`references/10-earshot.md`。
+
+**迁移**：旧 `examples/vk/lessons/<期号>/` 项目不会自动搬迁；把 `film.js` / `narration.json` / `facts.md` 复制到新 `project/<项目名>/`，导入路径从 `../../cine/engine/` 改为 `./cine/engine/` 即可。
 
 ## 0.3.0 — 2026-12-12
 
