@@ -9,8 +9,8 @@
 DeepSeek Harness 插件：注册 `vibe-knowledge` 技能，把选题、查证、写稿、配音、代码成片、质检、发布做成一条 `vibe_film` 流水线
 
 [![MIT](https://img.shields.io/badge/license-MIT-2f7d4f)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%3E%3D22.19-339933)](package.json)
-[![DSH](https://img.shields.io/badge/DSH-0.2.0--rc.2-4b6bfb)](package.json)
+[![Node](https://img.shields.io/badge/node-%5E24.22.3-339933)](package.json)
+[![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.4-4b6bfb)](package.json)
 [![CI](https://github.com/aiLinMc/dsh-vibe-knowledge/actions/workflows/ci.yml/badge.svg)](https://github.com/aiLinMc/dsh-vibe-knowledge/actions/workflows/ci.yml)
 
 <img src="https://raw.githubusercontent.com/aiLinMc/dsh-vibe-knowledge/main/docs/cover.jpg" width="760" alt="演示片封面：地铁线路图">
@@ -96,7 +96,8 @@ DeepSeek Harness 插件：注册 `vibe-knowledge` 技能，把选题、查证、
 
 | 依赖 | 说明 |
 |---|---|
-| **DSH** | 0.2.x（`dsh` 0.2.0-rc.2 实测） |
+| **DSH** | 0.3.x（`dsh` 0.3.0-rc.4 实测；`engines.dsh: ^0.3.0-rc.4`） |
+| **Node.js** | `^24.22.3 || >=26.13.1`（与 DSH 0.3.0-rc.4 一致） |
 | **ffmpeg** | 必需。PATH、`FFMPEG` 环境变量、或插件配置 `ffmpeg` 绝对路径；会自动探测常见安装位置 |
 | **Edge / Chrome** | 必需。渲染用无头浏览器 + D3D11 WebGL；自动探测系统 Edge/Chrome |
 | **网络（可选）** | Edge 神经配音需要访问微软朗读服务；离线请显式 `engine:"sapi"` |
@@ -242,7 +243,7 @@ pnpm install
 pnpm check        # 导入插件、校验工具 schema / 四种音色 / 44 套风格 / 引擎资源
 ```
 
-CI 在 Ubuntu + Node 22 上跑同一套检查（`.github/workflows/ci.yml`）。
+CI 在 Ubuntu + Node 24 上跑同一套检查（`.github/workflows/ci.yml`）。
 
 目录：
 
