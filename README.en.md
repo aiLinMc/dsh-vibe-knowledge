@@ -9,8 +9,8 @@
 A DeepSeek Harness plugin: it registers the `vibe-knowledge` skill and turns style picking, research, scripting, narration, code-rendered frames, QC and publishing into a single `vibe_film` pipeline
 
 [![MIT](https://img.shields.io/badge/license-MIT-2f7d4f)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%3E%3D22.19-339933)](package.json)
-[![DSH](https://img.shields.io/badge/DSH-0.2.0--rc.2-4b6bfb)](package.json)
+[![Node](https://img.shields.io/badge/node-%5E24.22.3-339933)](package.json)
+[![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.4-4b6bfb)](package.json)
 [![CI](https://github.com/aiLinMc/dsh-vibe-knowledge/actions/workflows/ci.yml/badge.svg)](https://github.com/aiLinMc/dsh-vibe-knowledge/actions/workflows/ci.yml)
 
 <img src="https://raw.githubusercontent.com/aiLinMc/dsh-vibe-knowledge/main/docs/cover.jpg" width="760" alt="Demo cover: metro map">
@@ -96,7 +96,8 @@ The full film is 38.3 s and 3.0 MB. This repository ships a 12-second clip (`doc
 
 | Dependency | Notes |
 |---|---|
-| **DSH** | 0.2.x (tested with `dsh` 0.2.0-rc.2) |
+| **DSH** | 0.3.x (tested with `dsh` 0.3.0-rc.4; `engines.dsh: ^0.3.0-rc.4`) |
+| **Node.js** | `^24.22.3 || >=26.13.1` (matches DSH 0.3.0-rc.4) |
 | **ffmpeg** | Required. On PATH, via `FFMPEG`, or an absolute path in the plugin config; common install locations are auto-detected |
 | **Edge / Chrome** | Required. Headless browser with D3D11 WebGL; system Edge/Chrome is auto-detected |
 | **Network (optional)** | Edge neural narration calls Microsoft's Read Aloud service; offline, use `engine:"sapi"` explicitly |
@@ -243,7 +244,7 @@ pnpm install
 pnpm check        # imports the plugin; checks tool schema / four voices / 44 styles / engine assets
 ```
 
-CI runs the same check on Ubuntu + Node 22 (`.github/workflows/ci.yml`).
+CI runs the same check on Ubuntu + Node 24 (`.github/workflows/ci.yml`).
 
 Layout:
 
@@ -273,3 +274,4 @@ scripts/check.mjs    repository self-check
 Plugin code is MIT. The skill text, 44 styles, templates and default BGM come from [andyhuo520/vibe-knowledge](https://github.com/andyhuo520/vibe-knowledge) (MIT), under the asset terms in its [NOTICE](https://github.com/andyhuo520/vibe-knowledge/blob/main/NOTICE.md); `styles/*/still.jpg` are the original author's demo work — do not re-upload them as your own. See [NOTICE.md](NOTICE.md).
 
 Edge narration uses [`@andresaya/edge-tts`](https://github.com/andresayac/edge-tts); rendering uses [Playwright](https://playwright.dev/) with system Edge/Chrome; encoding uses [ffmpeg](https://ffmpeg.org/).
+
