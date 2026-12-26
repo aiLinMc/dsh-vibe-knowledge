@@ -1,4 +1,12 @@
-﻿# Changelog
+# Changelog
+
+## 0.4.1 — 2026-12-17
+
+兼容 DSH 0.3：
+
+- **DSH 版本要求**：`engines.dsh` 改为 `^0.3.0-rc.4`，`@deepseek-ai/dsh-skill`、`@deepseek-ai/dsh-tools` 的 peer 与开发依赖升级到 `0.3.0-rc.4`；`@deepseek-ai/cordis` / `@deepseek-ai/schemastery` 同步到 DSH 0.3.0-rc.4 使用的版本线。
+- **Node 要求**：与 DSH 0.3.0-rc.4 对齐为 `^24.22.3 || >=26.13.1`；CI 改用 Node 24。
+- 技能注册、`vibe_film` 工具定义与执行路径已在 DSH 0.3.0-rc.4 下验证。
 
 ## 0.4.0 — 2026-12-13
 
